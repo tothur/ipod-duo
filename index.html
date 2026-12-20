@@ -282,8 +282,8 @@ html.it .ipod,html.it .sheen,html.it body::after{display:none}
 .it-art .im{width:min(199px,28dvh);height:min(199px,28dvh);display:grid;place-items:center;margin:0 auto}
 .it-art .im img,.it-art .im .ph{width:100%;height:100%;object-fit:cover;display:block}
 .it-content{display:grid;grid-template-rows:minmax(150px,47%) minmax(0,1fr);min-height:0;background:#fff}
-.it-content.list{grid-template-rows:0 minmax(0,1fr)}
-.it-content.dev{grid-template-rows:minmax(0,1fr)}
+.it-content.lv{grid-template-rows:0 minmax(0,1fr)}
+.it-content.dv{grid-template-rows:minmax(0,1fr)}
 .it-cf{position:relative;overflow:hidden;background:linear-gradient(#000 0,#000 58%,#232323 100%);perspective:900px;touch-action:none;border-bottom:1px solid #000}
 .it-cov{position:absolute;left:50%;top:9%;transition:transform .36s cubic-bezier(.2,.75,.3,1);-webkit-box-reflect:below 1px linear-gradient(transparent 62%,rgba(255,255,255,.3));backface-visibility:hidden}
 .it-cov img,.it-cov .ph{width:100%;height:100%;object-fit:cover;display:block}
@@ -300,11 +300,11 @@ html.it .ipod,html.it .sheen,html.it body::after{display:none}
 .it-th span.sorted{background:linear-gradient(#cfe0f7,#9fbfe8)}
 .it-r{height:30px;font-size:13px;content-visibility:auto;contain-intrinsic-size:auto 30px}
 .it-rows .it-r:nth-child(even){background:#edf3fe}
-.it-r .tm{text-align:right;font-variant-numeric:tabular-nums;color:#333}
+.it-r .tme{text-align:right;font-variant-numeric:tabular-nums;color:#333}
 .it-r .no svg{width:14px;height:11px;fill:currentColor;display:block;margin:auto}
 .it-r .rt{color:#7d7d7d;letter-spacing:1px;font-size:12px}
 .it-rows .it-r.sel{background:linear-gradient(#65a0ea,#3a77d8);color:#fff}
-.it-r.sel .tm,.it-r.sel .rt{color:#fff}
+.it-r.sel .tme,.it-r.sel .rt{color:#fff}
 .it-msg{display:grid;place-items:center;align-content:center;gap:14px;height:100%;padding:24px;text-align:center;color:#555;font-size:14px;line-height:1.5}
 .it-btn{min-height:32px;padding:0 16px;border-radius:16px;border:1px solid #6a6a6a;background:linear-gradient(#fff,#e2e2e2 50%,#cfcfcf 50%,#eee);font-size:13px;font-weight:600}
 .it-btn.blue{border-color:#2f5fa8;background:linear-gradient(#a5c8f5,#5b93e3 50%,#3f7ad6 50%,#6fa6ef);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.25)}
@@ -1984,8 +1984,8 @@ function itAlbums() {
 }
 function itRender() {
   const content = $i('itContent'), list = $i('itList'), q = norm(IT.q).trim();
-  content.classList.toggle('dev', IT.src === 'dev');
-  content.classList.toggle('list', IT.view === 'list' && IT.src !== 'dev');
+  content.classList.toggle('dv', IT.src === 'dev');
+  content.classList.toggle('lv', IT.view === 'list' && IT.src !== 'dev');
   $i('itVList').classList.toggle('on', IT.view === 'list');
   $i('itVCf').classList.toggle('on', IT.view === 'cf');
   $i('itCf').style.display = IT.src === 'dev' ? 'none' : '';
@@ -2010,7 +2010,7 @@ function itRender() {
 }
 function itRowHTML(r, i, nid) {
   const d = r.dur != null ? r.dur : r.t ? durOf(r.t) : null, rt = r.t ? ratings[r.t.id] || 0 : -1;
-  return `<div class="it-r${i === IT.sel ? ' sel' : ''}" data-i="${i}"><span class="no">${r.id === nid ? SPK : ''}</span><span>${esc(r.title)}</span><span class="tm">${d ? fmt(d) : ''}</span><span>${esc(r.artist)}</span><span>${esc(r.album)}</span><span class="rt">${rt < 0 ? '' : '★★★★★'.slice(0, rt) + '·····'.slice(0, 5 - rt)}</span></div>`;
+  return `<div class="it-r${i === IT.sel ? ' sel' : ''}" data-i="${i}"><span class="no">${r.id === nid ? SPK : ''}</span><span>${esc(r.title)}</span><span class="tme">${d ? fmt(d) : ''}</span><span>${esc(r.artist)}</span><span>${esc(r.album)}</span><span class="rt">${rt < 0 ? '' : '★★★★★'.slice(0, rt) + '·····'.slice(0, 5 - rt)}</span></div>`;
 }
 function itMarkRows() {
   const nid = itNowId();
