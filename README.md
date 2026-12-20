@@ -5,6 +5,8 @@ A click wheel music player inspired by the last-generation iPod Classic, made fo
 - Plays your own audio files (MP3, AAC/M4A, FLAC, WAV, AIFF). They stay in the browser on your device.
 - Works as a Spotify remote: browse playlists, liked songs, albums, artists and recently played, and control playback in the Spotify app.
 - Installs to the iOS home screen and opens offline.
+- iPod Classic extras: Cover Flow, quick scroll by letter, On-The-Go (hold the center button on a song), Search with the wheel alphabet, star ratings, backlight dimming, Sleep (hold Play/Pause), Brick, Music Quiz, Stopwatch and a clock.
+- Anodized aluminium finish with tilt-reactive reflections (Settings › Tilt Reflections).
 
 ## Add to the iPhone home screen
 

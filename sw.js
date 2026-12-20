@@ -1,5 +1,5 @@
 // Keeps iPod Duo opening offline. Pages load fresh when online; icons and the manifest come from the cache.
-const CACHE = 'ipod-duo-v1';
+const CACHE = 'ipod-duo-v2';
 const CORE = ['./', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
