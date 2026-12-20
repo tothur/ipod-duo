@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>iPod Duo</title>
-<meta name="claude:search" content="A music player web app styled after the last-generation iPod Classic, with a white menu screen, glossy blue highlight and a working touch click wheel. Spin the wheel to browse Music, Artists, Albums, Songs, Cover Flow and Settings, import your own audio files, or connect Spotify and use it as a remote for your Spotify library. Includes iPod-style extras: quick scroll, On-The-Go playlists, wheel search, star ratings, Brick, Music Quiz and a stopwatch. On a wide or unfolded screen the display and wheel sit side by side. Also called an iPod emulator or click wheel music player.">
+<meta name="claude:search" content="A music player web app styled after the last-generation iPod Classic, with a white menu screen, glossy blue highlight and a working touch click wheel. Spin the wheel to browse Music, Artists, Albums, Songs, Cover Flow and Settings, import your own audio files, or connect Spotify and use it as a remote for your Spotify library. On a wide or unfolded screen it turns into a 2007-style iTunes window with a source list, Cover Flow and a striped song list. Includes iPod-style extras: quick scroll, On-The-Go playlists, wheel search, star ratings, Brick, Music Quiz and a stopwatch. On a wide or unfolded screen the display and wheel sit side by side. Also called an iPod emulator or click wheel music player.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="iPod Duo">
@@ -224,6 +224,152 @@ c.toBlob(b=>{if(b)r.setProperty('--grain','url('+URL.createObjectURL(b)+')')});
  <span class="lb l"><svg viewBox="0 0 24 12"><rect x="3" y="1" width="2.6" height="10"/><path d="M22 1l-8 5 8 5zM14 1L6 6l8 5z"/></svg></span>
  <div class="cbtn" id="cbtn"></div>
 </div></div>
+</div>
+<style>
+.itunes{position:fixed;inset:0;display:none;grid-template-rows:auto minmax(0,1fr) auto;font-family:"Lucida Grande","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;color:#000;background:#c4c4c4;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);z-index:5}
+html.it .itunes{display:grid}
+html.it .ipod,html.it .sheen,html.it body::after{display:none}
+.itunes button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.it-bar{height:72px;display:flex;align-items:center;gap:14px;padding:0 14px;background:linear-gradient(#ececec,#c9c9c9 60%,#bcbcbc);border-bottom:1px solid #5f5f5f;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.it-tr{display:flex;align-items:center;gap:5px;flex:none}
+.it-rb{width:38px;height:38px;border-radius:50%;border:1px solid #545454;background:linear-gradient(#fff,#e4e4e4 48%,#c8c8c8 52%,#ececec);box-shadow:0 1px 0 rgba(255,255,255,.75),inset 0 1px 1px #fff;display:grid;place-items:center;padding:0}
+.it-rb.pl{width:48px;height:48px}
+.it-rb svg{width:16px;height:16px;fill:#2e2e2e}
+.it-rb.pl svg{width:19px;height:19px}
+.it-rb:active{background:linear-gradient(#b4b4b4,#d6d6d6)}
+.it-vol{display:flex;align-items:center;gap:5px;width:118px;flex:none}
+.it-vol svg{width:12px;height:12px;fill:#3a3a3a;flex:none}
+.it-vol input{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;margin:0}
+.it-vol input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(#8e8e8e,#cfcfcf);border:1px solid #5c5c5c}
+.it-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;border:1px solid #555;background:linear-gradient(#fff,#cfcfcf)}
+.it-vol input::-moz-range-track{height:5px;border-radius:3px;background:#aaa;border:1px solid #5c5c5c}
+.it-vol input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:1px solid #555;background:#eee}
+.it-lcd{flex:1;min-width:0;max-width:470px;margin:0 auto;height:52px;border-radius:7px;border:1px solid #7b7f73;background:linear-gradient(#fbfcf3,#e4e8d6);box-shadow:inset 0 1px 3px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.65);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2px 14px;text-align:center;overflow:hidden;color:#1d1f1a}
+.it-lcd b,.it-lcd .ln2{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.it-lcd b{font-size:12px}
+.it-lcd .ln2{font-size:11px;color:#3b3e36}
+.it-lcd .idle svg{width:22px;height:22px;fill:#8a8f80}
+.it-pr{width:100%;display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.6em;gap:6px;align-items:center;font-size:10px;font-variant-numeric:tabular-nums;margin-top:2px}
+.it-pr span:first-child{text-align:right}.it-pr span:last-child{text-align:left}
+.it-scrub{position:relative;height:9px;border:1px solid #6a6e63;border-radius:5px;background:#fbfcf6;touch-action:none}
+.it-scrub i{position:absolute;left:0;top:0;bottom:0;border-radius:4px 0 0 4px;background:linear-gradient(#a3a699,#6d7166)}
+.it-scrub em{position:absolute;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);background:#3c3f37}
+.it-sync{width:80%;height:9px;border:1px solid #6a6e63;border-radius:5px;margin-top:4px;background:repeating-linear-gradient(-45deg,#9da196 0 6px,#cdd1c4 6px 12px);background-size:17px 100%;animation:barber .6s linear infinite}
+@keyframes barber{to{background-position:17px 0}}
+.it-seg{display:flex;flex:none;border:1px solid #5c5c5c;border-radius:5px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.it-seg button{width:38px;height:28px;border:0;border-left:1px solid #7a7a7a;background:linear-gradient(#fdfdfd,#d2d2d2);display:grid;place-items:center;padding:0}
+.it-seg button:first-child{border-left:0}
+.it-seg button.on{background:linear-gradient(#8d8d8d,#b9b9b9);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.it-seg svg{width:18px;height:14px;fill:#333}
+.it-seg button.on svg{fill:#111}
+.it-search{display:flex;align-items:center;gap:5px;width:170px;height:30px;flex:none;border-radius:15px;border:1px solid #6d6d6d;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.3);padding:0 10px}
+.it-search svg{width:12px;height:12px;flex:none;fill:none;stroke:#6b6b6b;stroke-width:2}
+.it-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:16px/1 "Lucida Grande","Helvetica Neue",Arial,sans-serif;-webkit-user-select:text;user-select:text;padding:0}
+.it-main{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
+.it-side{display:flex;flex-direction:column;min-height:0;background:#d5dce5;border-right:1px solid #8f99a6}
+.it-src{flex:1;overflow:auto;padding:4px 0 8px;touch-action:pan-y;overscroll-behavior:contain}
+.it-h{font-size:11px;font-weight:700;color:#6c7886;text-shadow:0 1px 0 rgba(255,255,255,.65);padding:12px 12px 4px;letter-spacing:.02em}
+.it-s{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px 0 16px;font-size:13px;white-space:nowrap;border-top:1px solid transparent}
+.it-s span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.it-s>svg{width:17px;height:17px;flex:none}
+.it-s.on{background:linear-gradient(#78a3e2,#4677c6);border-top-color:#5d8bd0;color:#fff;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.it-ej{width:30px;height:30px;border:0;background:none;display:grid;place-items:center;padding:0}
+.it-ej svg{width:12px;height:12px;fill:#59626d}
+.it-s.on .it-ej svg{fill:#fff}
+.it-art{flex:none;border-top:1px solid #8f99a6;background:#000}
+.it-art .itcap{font-size:11px;font-weight:700;text-align:center;padding:4px;background:linear-gradient(#f4f4f4,#d0d0d0);color:#333;border-bottom:1px solid #8f99a6}
+.it-art .im{width:min(199px,28dvh);height:min(199px,28dvh);display:grid;place-items:center;margin:0 auto}
+.it-art .im img,.it-art .im .ph{width:100%;height:100%;object-fit:cover;display:block}
+.it-content{display:grid;grid-template-rows:minmax(150px,47%) minmax(0,1fr);min-height:0;background:#fff}
+.it-content.list{grid-template-rows:0 minmax(0,1fr)}
+.it-content.dev{grid-template-rows:minmax(0,1fr)}
+.it-cf{position:relative;overflow:hidden;background:linear-gradient(#000 0,#000 58%,#232323 100%);perspective:900px;touch-action:none;border-bottom:1px solid #000}
+.it-cov{position:absolute;left:50%;top:9%;transition:transform .36s cubic-bezier(.2,.75,.3,1);-webkit-box-reflect:below 1px linear-gradient(transparent 62%,rgba(255,255,255,.3));backface-visibility:hidden}
+.it-cov img,.it-cov .ph{width:100%;height:100%;object-fit:cover;display:block}
+.it-cfcap{position:absolute;left:8%;right:8%;bottom:28px;text-align:center;color:#fff;font-size:12px;font-weight:700;line-height:1.35;pointer-events:none}
+.it-cfcap b,.it-cfcap span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-cfcap span{color:#9c9c9c;font-weight:400}
+.it-cfs{position:absolute;left:18%;right:18%;bottom:8px;height:13px;border-radius:7px;background:#1b1b1b;border:1px solid #4d4d4d;touch-action:none}
+.it-cfs i{position:absolute;top:1px;bottom:1px;border-radius:6px;background:linear-gradient(#9a9a9a,#555);min-width:26px}
+.it-list{overflow:auto;touch-action:pan-y;overscroll-behavior:contain;position:relative;--cols:30px minmax(0,2.3fr) 54px minmax(0,1.4fr) minmax(0,1.4fr) 86px}
+.it-th,.it-r{display:grid;grid-template-columns:var(--cols);align-items:center}
+.it-th{position:sticky;top:0;z-index:2;height:24px;background:linear-gradient(#fbfbfb,#dadada);border-bottom:1px solid #9a9a9a;font-size:11px;font-weight:700;color:#222}
+.it-th span,.it-r span{padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-th span{border-right:1px solid #c2c2c2;line-height:24px}
+.it-th span.sorted{background:linear-gradient(#cfe0f7,#9fbfe8)}
+.it-r{height:30px;font-size:13px;content-visibility:auto;contain-intrinsic-size:auto 30px}
+.it-rows .it-r:nth-child(even){background:#edf3fe}
+.it-r .tm{text-align:right;font-variant-numeric:tabular-nums;color:#333}
+.it-r .no svg{width:14px;height:11px;fill:currentColor;display:block;margin:auto}
+.it-r .rt{color:#7d7d7d;letter-spacing:1px;font-size:12px}
+.it-rows .it-r.sel{background:linear-gradient(#65a0ea,#3a77d8);color:#fff}
+.it-r.sel .tm,.it-r.sel .rt{color:#fff}
+.it-msg{display:grid;place-items:center;align-content:center;gap:14px;height:100%;padding:24px;text-align:center;color:#555;font-size:14px;line-height:1.5}
+.it-btn{min-height:32px;padding:0 16px;border-radius:16px;border:1px solid #6a6a6a;background:linear-gradient(#fff,#e2e2e2 50%,#cfcfcf 50%,#eee);font-size:13px;font-weight:600}
+.it-btn.blue{border-color:#2f5fa8;background:linear-gradient(#a5c8f5,#5b93e3 50%,#3f7ad6 50%,#6fa6ef);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.25)}
+.it-foot{height:32px;display:grid;grid-template-columns:200px minmax(0,1fr) 200px;align-items:center;background:linear-gradient(#e6e6e6,#b9b9b9);border-top:1px solid #5f5f5f;font-size:11.5px;color:#222}
+.it-fb{display:flex;gap:4px;padding-left:8px}
+.it-fb button{width:34px;height:24px;border:1px solid #6d6d6d;border-radius:4px;background:linear-gradient(#fdfdfd,#d0d0d0);display:grid;place-items:center;padding:0}
+.it-fb button.on{background:linear-gradient(#7aa7e6,#4a7fd0);border-color:#2f5fa8}
+.it-fb .mi{width:16px;height:13px;stroke:#333}
+.it-fb button.on .mi{stroke:#fff}
+.it-fb button.on .mi text{fill:#fff}
+.it-sum{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-fr{display:flex;justify-content:flex-end;padding-right:8px}
+.it-fr button{height:24px;padding:0 10px;border:1px solid #6d6d6d;border-radius:4px;background:linear-gradient(#fdfdfd,#d0d0d0);font-size:11.5px;display:flex;align-items:center;gap:5px}
+.it-fr svg{width:12px;height:12px}
+.it-dev{min-height:100%;overflow:auto;touch-action:pan-y;background:linear-gradient(#f5f5f5,#e3e3e3);padding:24px 28px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px 26px;align-content:start}
+.it-pod{width:118px;height:196px;border-radius:14px;background:linear-gradient(170deg,#e9ebed,#c4c7ca);box-shadow:0 0 0 1px #9ba0a5,0 0 0 3px #e9e9e9,0 0 0 4px #8f9499,0 8px 16px rgba(0,0,0,.25);position:relative;margin:4px auto 0}
+.it-pod .s{position:absolute;left:12px;right:12px;top:12px;height:70px;border-radius:4px;background:#050505;padding:4px}
+.it-pod .s i{display:block;height:100%;border-radius:2px;background:linear-gradient(#fff 0 18%,#5b9bf0 18% 34%,#fff 34%)}
+.it-pod .w{position:absolute;left:50%;bottom:14px;width:82px;height:82px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#c9ccce 0 31%,#9ea3a8 31% 33%,#fafafa 33%);box-shadow:0 0 0 1px #b6babe}
+.it-box{border:1px solid #a9a9a9;border-radius:6px;background:rgba(255,255,255,.55);padding:14px 16px 16px;position:relative}
+.it-box h3{position:absolute;top:-10px;left:12px;margin:0;padding:0 6px;font-size:12px;background:#ececec;border-radius:3px}
+.it-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:4px 0 14px;font-size:13px}
+.it-box dt{text-align:right;color:#555;font-weight:700}
+.it-box dd{margin:0}
+.it-btns{display:flex;gap:10px;flex-wrap:wrap}
+.it-capw{grid-column:1/-1}
+.it-cap{display:flex;height:22px;border-radius:11px;overflow:hidden;border:1px solid #616161;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.it-cap i{display:block;min-width:2px}
+.it-cap .au,.it-leg .au{background:linear-gradient(#9cc5f7,#3d7fe0 55%,#2c6ccd)}
+.it-cap .ot,.it-leg .ot{background:linear-gradient(#ffe68a,#f2c22b 55%,#e2ad12)}
+.it-cap .fr,.it-leg .fr{flex:1;background:linear-gradient(#fafafa,#d9d9d9)}
+.it-leg{display:flex;gap:26px;margin-top:8px;font-size:12px;font-weight:700}
+.it-leg span{display:flex;align-items:center;gap:6px}
+.it-leg b{width:12px;height:12px;border-radius:3px;border:1px solid #777;display:inline-block}
+.it-leg small{font-weight:400;color:#555}
+</style>
+<div class="itunes" id="itunes" aria-label="iTunes-style library">
+ <div class="it-bar">
+  <div class="it-tr">
+   <button class="it-rb" id="itPrev" aria-label="Previous"><svg viewBox="0 0 16 16"><path d="M1 3h2v10H1zM9 3v10L3 8zM16 3v10l-6-5z"/></svg></button>
+   <button class="it-rb pl" id="itPlay" aria-label="Play"></button>
+   <button class="it-rb" id="itNext" aria-label="Next"><svg viewBox="0 0 16 16"><path d="M13 3h2v10h-2zM7 3v10l6-5zM0 3v10l6-5z"/></svg></button>
+  </div>
+  <div class="it-vol"><svg viewBox="0 0 12 12"><path d="M1 4h3l4-3v10L4 8H1z"/></svg><input type="range" id="itVol" min="0" max="100" value="100" aria-label="Volume"><svg viewBox="0 0 16 12"><path d="M1 4h3l4-3v10L4 8H1z"/><path d="M10.5 3.5a4 4 0 0 1 0 5M12.6 1.4a7 7 0 0 1 0 9.2" fill="none" stroke="#3a3a3a" stroke-width="1.4"/></svg></div>
+  <div class="it-lcd" id="itLcd"></div>
+  <div class="it-seg" role="group" aria-label="View">
+   <button id="itVList" aria-label="List view"><svg viewBox="0 0 18 14"><rect y="1" width="18" height="2.4"/><rect y="5.8" width="18" height="2.4"/><rect y="10.6" width="18" height="2.4"/></svg></button>
+   <button id="itVCf" aria-label="Cover Flow view"><svg viewBox="0 0 18 14"><path d="M0 3l4 1.5v5L0 11zM18 3l-4 1.5v5l4 1.5z"/><rect x="5.5" y="1" width="7" height="12"/></svg></button>
+  </div>
+  <label class="it-search"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.6"/><path d="M7.7 7.7 11 11"/></svg><input id="itQ" type="search" placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+ </div>
+ <div class="it-main">
+  <div class="it-side">
+   <div class="it-src" id="itSrc"></div>
+   <div class="it-art"><div class="itcap" id="itArtCap">Now Playing</div><div class="im" id="itArt"></div></div>
+  </div>
+  <div class="it-content" id="itContent">
+   <div class="it-cf" id="itCf"><div class="it-cfs" id="itCfs"><i></i></div><div class="it-cfcap" id="itCfCap"><b></b><span></span></div></div>
+   <div class="it-list" id="itList"></div>
+  </div>
+ </div>
+ <div class="it-foot">
+  <div class="it-fb"><button id="itShuf" aria-label="Shuffle"></button><button id="itRep" aria-label="Repeat"></button></div>
+  <div class="it-sum" id="itSum"></div>
+  <div class="it-fr"><button id="itPod"><svg viewBox="0 0 16 16"><rect x="4" y=".8" width="8" height="14.4" rx="1.6" fill="#e9eaec" stroke="#555" stroke-width=".9"/><rect x="5.2" y="2" width="5.6" height="4.4" fill="#2b2f35"/><circle cx="8" cy="10.6" r="2.4" fill="#fff" stroke="#777" stroke-width=".6"/></svg>Show iPod</button></div>
+ </div>
 </div>
 <style>
 .sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:max(env(safe-area-inset-top),20px) 18px max(env(safe-area-inset-bottom),20px);background:rgba(0,0,0,.45);touch-action:auto}
@@ -574,7 +720,7 @@ async function importFiles(files) {
     sync.done++; if (top() === sync) draw(sync);
   }
   try { navigator.storage?.persist?.(); } catch {}
-  const main = mk(M.main); stack = [main]; show(main, -1);
+  const main = mk(M.main); stack = [main]; show(main, -1); if (itOn) itLoad();
   toast(added ? `Added ${added} song${added > 1 ? 's' : ''}` + (failed ? ` · ${failed} not saved` : '') : 'Those songs are already here');
 }
 
@@ -711,6 +857,7 @@ if ('mediaSession' in navigator) {
 function setPI() {
   const sp = src === 'spotify', has = sp ? !!(SPS && SPS.item) : !!cur, on = sp ? !!(SPS && SPS.is_playing) : !au.paused;
   $('#pi').innerHTML = has ? (on ? PLAY : PAUSE) : '';
+  if (itOn) itUpdate();
   try { navigator.mediaSession.playbackState = !cur ? 'none' : au.paused ? 'paused' : 'playing'; } catch {}
 }
 au.addEventListener('play', setPI);
@@ -768,6 +915,7 @@ const M = {
     { label: 'Extras', sub: M.extras },
     { label: 'Settings', sub: M.settings },
     { label: 'Shuffle Songs', chev: false, act: shuffleAll },
+    ...(wideNow() ? [{ label: 'iTunes', chev: false, act: () => { LS.set('wide', 'itunes'); itLayout(); } }] : []),
     ...(info() ? [{ label: 'Now Playing', sub: M.now }] : [])
   ] }),
   music: () => ({ title: 'Music', split: true, items: [
@@ -854,7 +1002,7 @@ const M = {
       if (cur && !cur.demo) { au.pause(); au.removeAttribute('src'); cur = null; queue = []; orig = []; qi = -1; LS.set('sess', null); setPI(); }
       try { if (db) await store('readwrite', st => st.clear()); } catch {}
       tracks = []; estimate = null;
-      const m = mk(M.main); stack = [m]; show(m, -1); toast('Your music was removed');
+      const m = mk(M.main); stack = [m]; show(m, -1); toast('Your music was removed'); if (itOn) itLoad();
     } }
   ] })
 };
@@ -1102,9 +1250,11 @@ const endG = e => {
 };
 W.addEventListener('pointerup', endG);
 W.addEventListener('pointercancel', endG);
-document.addEventListener('touchmove', e => { if (!(e.target.closest && e.target.closest('.sheet'))) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchmove', e => { if (!(e.target.closest && e.target.closest('.sheet,.it-list,.it-src,.it-dev'))) e.preventDefault(); }, { passive: false });
 addEventListener('keydown', e => {
-  if (!sheet.hidden || (e.target.closest && e.target.closest('input,button,a'))) return;
+  if (!sheet.hidden) return;
+  if (itOn) { if (e.key === ' ' && !(e.target.closest && e.target.closest('input,button'))) { e.preventDefault(); itToggle(); } return; }
+  if (e.target.closest && e.target.closest('input,button,a')) return;
   if (asleep) { wakeUp(); e.preventDefault(); return; }
   wake();
   const k = e.key;
@@ -1116,7 +1266,7 @@ addEventListener('keydown', e => {
   e.preventDefault(); actx();
 });
 let wacc = 0;
-addEventListener('wheel', e => { if (!sheet.hidden) return; e.preventDefault(); if (asleep) return; wake(); wacc += e.deltaY; while (wacc > 40) { wacc -= 40; step(1); } while (wacc < -40) { wacc += 40; step(-1); } }, { passive: false });
+addEventListener('wheel', e => { if (!sheet.hidden || itOn) return; e.preventDefault(); if (asleep) return; wake(); wacc += e.deltaY; while (wacc > 40) { wacc -= 40; step(1); } while (wacc < -40) { wacc += 40; step(-1); } }, { passive: false });
 let rz; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { const s = top(); if (s) draw(s); }); });
 
 /* ---------- Spotify: remote control through the Web API ---------- */
@@ -1172,7 +1322,7 @@ async function spToken() {
 function spForget() {
   SP.tok = null; SP.me = null; SPS = null; LS.set('sptok', null);
   if (src === 'spotify') { src = 'local'; LS.set('src', 'local'); }
-  setPI();
+  setPI(); if (itOn) itSide();
 }
 async function sp(path, opt = {}) {
   for (let n = 0; n < 3; n++) {
@@ -1387,7 +1537,7 @@ async function spBoot() {
     else if (saved && q.get('state') === saved.st) {
       try {
         await spTokenReq({ grant_type: 'authorization_code', code: q.get('code'), redirect_uri: REDIR, code_verifier: saved.v });
-        LS.set('spv', null); toast('Spotify connected');
+        LS.set('spv', null); toast('Spotify connected'); if (itOn) { itSide(); itSpLists(); }
         const m = mk(M.main); stack = [m]; show(m, 0); push(M.spotify);
       } catch (e) { toast('Spotify sign-in failed: ' + e.message, 5000); }
     }
@@ -1706,6 +1856,348 @@ Object.assign(M, {
   stopwatch: () => ({ type: 'sw', title: 'Stopwatch' })
 });
 
+/* ---------- iTunes 7-style library for the unfolded screen ---------- */
+const IC = {
+  music: '<svg viewBox="0 0 16 16"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="#5b8fd9"/><path d="M6.2 11.6a1.7 1.7 0 1 1-1.2-1.6V4.3l6.2-1.3v7.1a1.7 1.7 0 1 1-1.2-1.6V5.2L6.2 6z" fill="#fff"/></svg>',
+  sp: '<svg viewBox="0 0 16 16"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="#3ba55c"/><path d="M6.2 11.6a1.7 1.7 0 1 1-1.2-1.6V4.3l6.2-1.3v7.1a1.7 1.7 0 1 1-1.2-1.6V5.2L6.2 6z" fill="#fff"/></svg>',
+  pl: '<svg viewBox="0 0 16 16"><rect x=".5" y="1.5" width="15" height="13" rx="2" fill="#86a8d8"/><path d="M3 5h7M3 8h7M3 11h5" stroke="#fff" stroke-width="1.4"/><circle cx="12.4" cy="10.6" r="1.6" fill="#fff"/></svg>',
+  smart: '<svg viewBox="0 0 16 16"><rect x=".5" y="1.5" width="15" height="13" rx="2" fill="#9b84d4"/><circle cx="8" cy="8" r="3.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 1.4"/><circle cx="8" cy="8" r="1.1" fill="#fff"/></svg>',
+  pod: '<svg viewBox="0 0 16 16"><rect x="4" y=".8" width="8" height="14.4" rx="1.6" fill="#eceef0" stroke="#707780" stroke-width=".8"/><rect x="5.2" y="2" width="5.6" height="4.4" fill="#2b2f35"/><circle cx="8" cy="10.6" r="2.4" fill="#fff" stroke="#8d939a" stroke-width=".6"/><circle cx="8" cy="10.6" r=".9" fill="#c9ccce"/></svg>',
+  eject: '<svg viewBox="0 0 12 12"><path d="M6 1.5 11 7H1z"/><rect x="1" y="8.5" width="10" height="2"/></svg>',
+  play: '<svg viewBox="0 0 16 16"><path d="M4 2l11 6-11 6z"/></svg>',
+  pause: '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9.5 2h4v12h-4z"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V6.3L9 7.6z"/></svg>'
+};
+const IT = { src: LS.get('itsrc', 'music'), view: LS.get('itview', 'cf'), rows: [], vis: [], sel: -1, cf: 0, q: '', ctx: null, msg: null, tok: 0, sync: 0, playlists: null, srcMap: {}, durs: LS.get('durs', {}), els: new Map() };
+let itOn = false;
+const $i = id => document.getElementById(id);
+const wideNow = () => matchMedia('(min-aspect-ratio: 1/1) and (min-width: 700px)').matches;
+const itNowId = () => src === 'spotify' ? SPS && SPS.item && SPS.item.id : cur && cur.id;
+const durOf = t => t.spec ? t.spec.bars * 4 * 60 / t.spec.bpm + 2.5 : IT.durs[t.id];
+const mbStr = b => b > 1e9 ? (b / 1073741824).toFixed(2) + ' GB' : (b / 1048576).toFixed(1) + ' MB';
+
+function itLayout() {
+  const on = wideNow() && LS.get('wide', 'itunes') !== 'ipod';
+  if (on === itOn) return;
+  itOn = on;
+  document.documentElement.classList.toggle('it', on);
+  if (on) { itSide(); itLoad(); itSyncAnim(); if (spOn() && !IT.playlists) itSpLists(); }
+  else { const s = top(); if (s) draw(s); }
+}
+
+/* sidebar */
+function itSources() {
+  const L = [{ h: 'LIBRARY' }, { id: 'music', label: 'Music', ic: IC.music }];
+  if (SELF) {
+    L.push({ h: 'SPOTIFY' });
+    if (spOn()) {
+      L.push({ id: 'sp:liked', label: 'Liked Songs', ic: IC.sp }, { id: 'sp:recent', label: 'Recently Played', ic: IC.sp });
+      (IT.playlists || []).forEach(p => L.push({ id: 'sp:pl:' + p.id, label: p.name, ic: IC.pl, p }));
+    } else L.push({ id: 'sp:connect', label: 'Connect Spotify…', ic: IC.sp });
+  }
+  L.push({ h: 'DEVICES' }, { id: 'dev', label: 'iPod Duo', ic: IC.pod, ej: true });
+  L.push({ h: 'PLAYLISTS' }, { id: 'pl:otg', label: 'On-The-Go', ic: IC.pl }, { id: 'pl:top', label: 'My Top Rated', ic: IC.smart },
+    { id: 'pl:recent', label: 'Recently Played', ic: IC.smart }, { id: 'pl:added', label: 'Recently Added', ic: IC.smart }, { id: 'pl:most', label: 'Top 25 Most Played', ic: IC.smart });
+  return L;
+}
+function itSide() {
+  const L = itSources(); IT.srcMap = {};
+  L.forEach(x => { if (x.id) IT.srcMap[x.id] = x; });
+  if (!IT.srcMap[IT.src]) IT.src = 'music';
+  $i('itSrc').innerHTML = L.map(x => x.h ? `<div class="it-h">${x.h}</div>`
+    : `<div class="it-s${x.id === IT.src ? ' on' : ''}" data-id="${esc(x.id)}">${x.ic}<span>${esc(x.label)}</span>${x.ej ? `<button class="it-ej" aria-label="Eject iPod Duo">${IC.eject}</button>` : ''}</div>`).join('');
+}
+async function itSpLists() {
+  try {
+    let url = '/me/playlists?limit=50', all = [];
+    for (let n = 0; url && n < 4; n++) { const j = await sp(url); all = all.concat((j.items || []).filter(Boolean)); url = j.next; }
+    IT.playlists = all; if (itOn) itSide();
+  } catch {}
+}
+
+/* loading a source into the list */
+const rowL = t => ({ id: t.id, title: t.title, artist: t.artist, album: t.album, art: artSrc(t), t });
+const rowS = t => ({ id: t.id, title: t.name, artist: (t.artists || []).map(a => a.name).join(', '), album: t.album ? t.album.name : '', art: spImg(t.album && t.album.images), dur: (t.duration_ms || 0) / 1000, uri: t.uri });
+async function itLoad() {
+  const id = IT.src, tok = ++IT.tok;
+  IT.ctx = null; IT.msg = null; IT.sel = -1; IT.els.forEach(e => e.remove()); IT.els.clear();
+  if (id === 'dev') { itRender(); return; }
+  if (!id.startsWith('sp:')) {
+    const L = lib();
+    const pick = {
+      music: () => songsSorted(),
+      'pl:otg': otgList,
+      'pl:top': () => L.filter(t => (ratings[t.id] || 0) >= 4).sort((a, b) => ratings[b.id] - ratings[a.id]),
+      'pl:recent': () => L.filter(t => lastp[t.id]).sort((a, b) => lastp[b.id] - lastp[a.id]).slice(0, 50),
+      'pl:added': () => L.slice().sort((a, b) => b.added - a.added).slice(0, 100),
+      'pl:most': () => L.filter(t => plays[t.id]).sort((a, b) => plays[b.id] - plays[a.id]).slice(0, 25)
+    }[id] || (() => []);
+    IT.rows = pick().map(rowL);
+    if (!IT.rows.length) IT.msg = id === 'pl:otg' ? 'Hold the center button on a song in the iPod to add it here.' : id === 'music' ? 'No music yet.' : 'No songs here yet.';
+    itCenterOnNow(); itRender(); itMeasure();
+    return;
+  }
+  IT.rows = []; IT.msg = 'Loading…'; itRender();
+  let rows = [];
+  try {
+    let url, pick;
+    if (id === 'sp:liked') { url = '/me/tracks?limit=50'; pick = x => x.track; }
+    else if (id === 'sp:recent') { url = '/me/player/recently-played?limit=50'; pick = x => x.track; }
+    else { const p = IT.srcMap[id].p; url = `/playlists/${p.id}/items?limit=50`; pick = x => x.item || x.track; IT.ctx = p.uri; }
+    for (let n = 0; url && n < 10; n++) {
+      const j = await sp(url); if (tok !== IT.tok) return;
+      rows = rows.concat((j.items || []).map(pick).filter(t => t && t.uri && !t.is_local).map(rowS));
+      url = id === 'sp:recent' ? null : j.next;
+      IT.rows = rows; IT.msg = null; if (n === 0) itCenterOnNow(); itRender();
+    }
+    if (!rows.length) IT.msg = IT.ctx ? 'followed' : 'Nothing here yet.';
+  } catch (e) {
+    if (tok !== IT.tok) return;
+    IT.msg = IT.ctx && (e.status === 403 || e.status === 404) ? 'followed' : (e.message || 'Could not load');
+  }
+  itRender();
+}
+function itCenterOnNow() {
+  const id = itNowId(), i = IT.rows.findIndex(r => r.id === id);
+  if (i >= 0) IT.focusId = id; else IT.focusId = null;
+}
+
+/* rendering */
+function itAlbums() {
+  const m = new Map();
+  IT.vis.forEach((r, i) => { const k = r.album + '\u0000' + r.artist; if (!m.has(k)) m.set(k, { name: r.album || 'Unknown Album', artist: r.artist, art: r.art, first: i, rows: [] }); const a = m.get(k); a.rows.push(i); if (!a.art && r.art) a.art = r.art; });
+  return [...m.values()];
+}
+function itRender() {
+  const content = $i('itContent'), list = $i('itList'), q = norm(IT.q).trim();
+  content.classList.toggle('dev', IT.src === 'dev');
+  content.classList.toggle('list', IT.view === 'list' && IT.src !== 'dev');
+  $i('itVList').classList.toggle('on', IT.view === 'list');
+  $i('itVCf').classList.toggle('on', IT.view === 'cf');
+  $i('itCf').style.display = IT.src === 'dev' ? 'none' : '';
+  if (IT.src === 'dev') { itDevice(); itFoot(); return; }
+  IT.vis = q ? IT.rows.filter(r => norm(r.title + ' ' + r.artist + ' ' + r.album).includes(q)) : IT.rows;
+  if (IT.focusId) { const i = IT.vis.findIndex(r => r.id === IT.focusId); if (i >= 0) IT.sel = i; IT.focusId = null; }
+  if (IT.sel >= IT.vis.length) IT.sel = -1;
+  IT.albums = itAlbums();
+  const selA = IT.sel >= 0 ? IT.albums.findIndex(a => a.rows.includes(IT.sel)) : -1;
+  if (selA >= 0) IT.cf = selA;
+  IT.cf = clamp(IT.cf, 0, Math.max(0, IT.albums.length - 1));
+  if (IT.msg && !IT.vis.length) {
+    list.innerHTML = IT.msg === 'followed'
+      ? `<div class="it-msg"><div>Spotify only lists the tracks of playlists you made yourself.<br>You can still play this one as a whole.</div><div class="it-btns"><button class="it-btn blue" data-a="ctxplay">Play</button><button class="it-btn" data-a="ctxshuf">Shuffle</button></div></div>`
+      : `<div class="it-msg">${esc(IT.msg)}</div>`;
+  } else {
+    const nid = itNowId(), cols = IT.src.startsWith('sp:') ? ['', 'Name', 'Time', 'Artist', 'Album', ''] : ['', 'Name', 'Time', 'Artist', 'Album', 'Rating'];
+    list.innerHTML = `<div class="it-th">${cols.map((c, i) => `<span class="${i === 1 && IT.src === 'music' ? 'sorted' : ''}">${c}</span>`).join('')}</div><div class="it-rows">${IT.vis.map((r, i) => itRowHTML(r, i, nid)).join('')}</div>`;
+    if (!IT.vis.length) list.insertAdjacentHTML('beforeend', '<div class="it-msg">No matches</div>');
+  }
+  itCF(); itFoot(); itUpdate();
+}
+function itRowHTML(r, i, nid) {
+  const d = r.dur != null ? r.dur : r.t ? durOf(r.t) : null, rt = r.t ? ratings[r.t.id] || 0 : -1;
+  return `<div class="it-r${i === IT.sel ? ' sel' : ''}" data-i="${i}"><span class="no">${r.id === nid ? SPK : ''}</span><span>${esc(r.title)}</span><span class="tm">${d ? fmt(d) : ''}</span><span>${esc(r.artist)}</span><span>${esc(r.album)}</span><span class="rt">${rt < 0 ? '' : '★★★★★'.slice(0, rt) + '·····'.slice(0, 5 - rt)}</span></div>`;
+}
+function itMarkRows() {
+  const nid = itNowId();
+  document.querySelectorAll('#itList .it-r').forEach(el => {
+    const r = IT.vis[+el.dataset.i]; if (!r) return;
+    el.classList.toggle('sel', +el.dataset.i === IT.sel);
+    const no = el.firstElementChild, want = r.id === nid ? SPK : '';
+    if (no.innerHTML !== want) no.innerHTML = want;
+  });
+}
+function itCF() {
+  const box = $i('itCf'); if (box.style.display === 'none' || IT.view === 'list') return;
+  const A = IT.albums || [], h = box.clientHeight, cs = Math.round(Math.min(h * .56, box.clientWidth * .3));
+  const tf = d => { if (!d) return 'translateX(-50%) translateZ(0)'; const s = Math.sign(d), a = Math.abs(d); return `translateX(calc(-50% + ${(s * (cs * .78 + (a - 1) * cs * .26)).toFixed(1)}px)) translateZ(${(-cs * .55).toFixed(1)}px) rotateY(${-s * 70}deg)`; };
+  const keep = new Set();
+  for (let i = Math.max(0, IT.cf - 7); i <= Math.min(A.length - 1, IT.cf + 7); i++) {
+    const key = A[i].name + '\u0000' + A[i].artist; keep.add(key);
+    let el = IT.els.get(key);
+    if (!el) { el = document.createElement('div'); el.className = 'it-cov'; el.innerHTML = A[i].art ? `<img src="${esc(A[i].art)}" alt="">` : PH; el.style.transform = tf(i - IT.cf); box.append(el); IT.els.set(key, el); }
+    el.dataset.i = i; el.style.width = el.style.height = cs + 'px';
+    el.style.transform = tf(i - IT.cf); el.style.zIndex = 100 - Math.abs(i - IT.cf);
+  }
+  for (const [k, el] of IT.els) if (!keep.has(k)) { el.remove(); IT.els.delete(k); }
+  const a = A[IT.cf];
+  $i('itCfCap').firstElementChild.textContent = a ? a.name : '';
+  $i('itCfCap').lastElementChild.textContent = a ? a.artist : '';
+  $i('itCfs').style.display = A.length > 1 ? '' : 'none';
+  const th = $i('itCfs').firstElementChild, n = Math.max(1, A.length);
+  th.style.width = Math.max(8, 100 / n) + '%';
+  th.style.left = (n > 1 ? IT.cf / (n - 1) * (100 - Math.max(8, 100 / n)) : 0) + '%';
+}
+function itFoot() {
+  $i('itShuf').innerHTML = SHUF; $i('itShuf').classList.toggle('on', !!S.shuffle);
+  $i('itRep').innerHTML = S.repeat === 'one' ? REP1 : REP; $i('itRep').classList.toggle('on', S.repeat !== 'off');
+  if (IT.src === 'dev') { $i('itSum').textContent = 'iPod Duo'; return; }
+  const V = IT.vis, secs = V.reduce((s, r) => s + (r.dur != null ? r.dur : r.t ? durOf(r.t) || 0 : 0), 0);
+  const bytes = V.reduce((s, r) => s + (r.t ? r.t.size || (r.t.file && r.t.file.size) || 0 : 0), 0);
+  const tm = secs >= 3600 ? (secs / 3600).toFixed(1) + ' hours' : Math.round(secs / 60) + ' minutes';
+  $i('itSum').textContent = V.length ? `${V.length} song${V.length === 1 ? '' : 's'}, ${tm}${bytes ? ', ' + mbStr(bytes) : ''}` : '';
+}
+function itDevice() {
+  const L = lib(), audio = tracks.reduce((s, t) => s + (t.size || (t.file && t.file.size) || 0), 0);
+  const e = estimate, quota = e && e.quota || 0, used = e && e.usage || audio, other = Math.max(0, used - audio), free = Math.max(0, quota - used);
+  const pct = v => quota ? Math.max(.4, v / quota * 100) : 0;
+  $i('itList').innerHTML = `<div class="it-dev">
+    <div class="it-pod"><div class="s"><i></i></div><div class="w"></div></div>
+    <div class="it-box"><h3>iPod</h3><dl>
+      <dt>Name:</dt><dd>iPod Duo</dd>
+      <dt>Capacity:</dt><dd>${quota ? mbStr(quota) : 'Checking…'}</dd>
+      <dt>Songs:</dt><dd>${L.length}</dd>
+      <dt>Software Version:</dt><dd>1.0</dd>
+      <dt>Format:</dt><dd>Web App</dd></dl>
+      <div class="it-btns"><button class="it-btn" data-a="update">Check for Update</button><button class="it-btn" data-a="ipod">Show iPod</button></div></div>
+    <div class="it-capw"><div class="it-cap"><i class="au" style="width:${pct(audio)}%"></i><i class="ot" style="width:${pct(other)}%"></i><i class="fr"></i></div>
+      <div class="it-leg"><span><b class="au"></b>Audio <small>${mbStr(audio)}</small></span><span><b class="ot"></b>Other <small>${mbStr(other)}</small></span><span><b class="fr"></b>Free <small>${quota ? mbStr(free) : '…'}</small></span></div></div>
+  </div>`;
+  if (!estimate) { try { navigator.storage.estimate().then(x => { estimate = x; if (itOn && IT.src === 'dev') itDevice(); }); } catch {} }
+}
+
+/* status display, transport, artwork */
+function itSyncAnim() { IT.sync = performance.now(); itUpdate(); setTimeout(itUpdate, 1700); setTimeout(itUpdate, 3000); }
+function itUpdate() {
+  if (!itOn) return;
+  const i = info(), lcd = $i('itLcd'), dt = performance.now() - IT.sync;
+  $i('itPlay').innerHTML = i && (src === 'spotify' ? SPS && SPS.is_playing : !au.paused) ? IC.pause : IC.play;
+  if (dt < 1700) { lcd.dataset.k = 'sync'; lcd.innerHTML = '<b>Syncing “iPod Duo”…</b><div class="it-sync"></div>'; }
+  else if (dt < 3000) { lcd.dataset.k = 'done'; lcd.innerHTML = '<b>iPod sync is complete.</b><span class="ln2">OK to disconnect.</span>'; }
+  else if (!i) { if (lcd.dataset.k !== 'idle') { lcd.dataset.k = 'idle'; lcd.innerHTML = '<div class="idle">' + IC.note + '</div>'; } }
+  else {
+    const k = i.title + '|' + i.artist + '|' + i.album;
+    if (lcd.dataset.k !== k) {
+      lcd.dataset.k = k;
+      lcd.innerHTML = `<b></b><span class="ln2"></span><div class="it-pr"><span></span><div class="it-scrub" id="itScrub"><i></i><em></em></div><span></span></div>`;
+      lcd.querySelector('b').textContent = i.title;
+      lcd.querySelector('.ln2').textContent = [i.artist, i.album].filter(Boolean).join(' — ');
+    }
+  }
+  const art = $i('itArt'), ak = i ? i.art || 'ph' : 'none';
+  if (art.dataset.k !== ak) { art.dataset.k = ak; art.innerHTML = i ? (i.art ? `<img src="${esc(i.art)}" alt="">` : PH) : PH; $i('itArtCap').textContent = i ? 'Now Playing' : 'Nothing Playing'; }
+  const vol = $i('itVol'); if (document.activeElement !== vol && i) vol.value = Math.round(i.vol * 100);
+  itMarkRows(); itTick();
+}
+function itTick() {
+  if (!itOn) return;
+  const i = info(), sc = $i('itScrub'); if (!i || !sc) return;
+  const p = i.dur ? clamp(i.cur / i.dur, 0, 1) : 0, sp2 = sc.parentElement.children;
+  sc.firstElementChild.style.width = p * 100 + '%'; sc.lastElementChild.style.left = p * 100 + '%';
+  sp2[0].textContent = fmt(i.cur); sp2[2].textContent = '-' + fmt((i.dur || 0) - i.cur);
+}
+setInterval(() => { if (itOn) itTick(); }, 500);
+function itPlayRow(i) {
+  const r = IT.vis[i]; if (!r) return;
+  if (r.t) { const L = IT.vis.filter(x => x.t).map(x => x.t); playList(L, L.indexOf(r.t)); }
+  else if (r.uri) { if (IT.ctx && !IT.q) spPlayCtx(IT.ctx, r.uri); else { const U = IT.vis.filter(x => x.uri).map(x => x.uri); spPlayUris(U, U.indexOf(r.uri)); } }
+  setTimeout(itUpdate, 300);
+}
+function itToggle() {
+  if (src === 'spotify' && SPS && SPS.item) spToggle();
+  else if (cur) playPause();
+  else itPlayRow(IT.sel >= 0 ? IT.sel : 0);
+  setTimeout(itUpdate, 100);
+}
+const itScrollTo = i => { const el = document.querySelector(`#itList .it-r[data-i="${i}"]`); if (el) el.scrollIntoView({ block: 'nearest' }); };
+
+/* measuring song lengths in the background */
+let measuring = false;
+async function itMeasure() {
+  if (measuring) return; measuring = true;
+  const todo = tracks.filter(t => IT.durs[t.id] == null && t.file).slice(0, 400);
+  for (const t of todo) {
+    await new Promise(res => {
+      const a = new Audio(), u = URL.createObjectURL(t.file), done = () => { URL.revokeObjectURL(u); res(); };
+      a.preload = 'metadata'; a.onloadedmetadata = () => { if (isFinite(a.duration)) IT.durs[t.id] = a.duration; done(); }; a.onerror = done;
+      setTimeout(done, 4000); a.src = u;
+    });
+  }
+  LS.set('durs', IT.durs); measuring = false;
+  if (itOn && todo.length && !IT.src.startsWith('sp:')) itRender();
+}
+
+/* events */
+$i('itSrc').addEventListener('click', e => {
+  if (e.target.closest('.it-ej')) { itEject(); return; }
+  const el = e.target.closest('.it-s'); if (!el) return;
+  const id = el.dataset.id;
+  if (id === 'sp:connect') { spSetup(); return; }
+  IT.src = id; LS.set('itsrc', id); IT.q = ''; $i('itQ').value = ''; $i('itList').scrollTop = 0;
+  itSide(); itLoad();
+});
+$i('itList').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (b) {
+    const a = b.dataset.a;
+    if (a === 'ctxplay') spPlayCtx(IT.ctx); else if (a === 'ctxshuf') spPlayCtx(IT.ctx, null, true);
+    else if (a === 'update') { try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r => r && r.update()); } catch {} toast('Checking…'); setTimeout(() => location.reload(), 600); }
+    else if (a === 'ipod') itEject();
+    return;
+  }
+  const row = e.target.closest('.it-r'); if (!row) return;
+  const i = +row.dataset.i, r = IT.vis[i];
+  const rt = e.target.closest('.rt');
+  if (rt && r && r.t) { const bx = rt.getBoundingClientRect(), n = clamp(Math.ceil((e.clientX - bx.left - 7) / ((bx.width - 14) / 5)), 0, 5); ratings[r.t.id] = n === (ratings[r.t.id] || 0) ? 0 : n; LS.set('ratings', ratings); row.outerHTML = itRowHTML(r, i, itNowId()); return; }
+  if (i === IT.sel) { itPlayRow(i); return; }
+  IT.sel = i; itMarkRows();
+  const ai = (IT.albums || []).findIndex(a => a.rows.includes(i)); if (ai >= 0 && ai !== IT.cf) { IT.cf = ai; itCF(); }
+});
+$i('itQ').addEventListener('input', e => { IT.q = e.target.value; IT.sel = -1; itRender(); });
+$i('itVList').addEventListener('click', () => { IT.view = 'list'; LS.set('itview', 'list'); itRender(); });
+$i('itVCf').addEventListener('click', () => { IT.view = 'cf'; LS.set('itview', 'cf'); itRender(); });
+$i('itPlay').addEventListener('click', () => { actx(); itToggle(); });
+$i('itPrev').addEventListener('click', () => { src === 'spotify' ? spPrev() : prev(); setTimeout(itUpdate, 200); });
+$i('itNext').addEventListener('click', () => { src === 'spotify' ? spCmd('POST', '/me/player/next') : next(false); setTimeout(itUpdate, 200); });
+$i('itVol').addEventListener('input', e => { const v = +e.target.value; if (src === 'spotify') { if (SPS && SPS.device) spVolBy(v - (spVol == null ? SPS.device.volume_percent || 0 : spVol)); } else setVol(v / 100); });
+$i('itShuf').addEventListener('click', () => { S.shuffle = !S.shuffle; LS.set('shuffle', S.shuffle); reshuffle(); spMode(); itFoot(); });
+$i('itRep').addEventListener('click', () => { S.repeat = { off: 'all', all: 'one', one: 'off' }[S.repeat]; LS.set('repeat', S.repeat); spMode(); itFoot(); });
+$i('itPod').addEventListener('click', itEject);
+function itEject() {
+  LS.set('wide', 'ipod'); itLayout();
+  const s = top(); if (s && !s.type && !s.async) refresh();
+  toast('“iPod Duo” is shown. Menu › iTunes switches back.', 3200);
+}
+/* scrubbing in the status display */
+$i('itLcd').addEventListener('pointerdown', e => {
+  const sc = e.target.closest('.it-scrub'); if (!sc) return;
+  e.preventDefault(); sc.setPointerCapture(e.pointerId);
+  const seek = ev => { const b = sc.getBoundingClientRect(), p = clamp((ev.clientX - b.left) / b.width, 0, 1), i = info(); if (!i || !i.dur) return;
+    if (src === 'spotify') spSeekBy(p * i.dur * 1000 - spProg()); else au.currentTime = p * i.dur; itTick(); };
+  seek(e); sc.onpointermove = seek; sc.onpointerup = sc.onpointercancel = () => { sc.onpointermove = null; };
+});
+/* Cover Flow: swipe, tap, slider */
+(() => {
+  const box = $i('itCf'); let d = null;
+  box.addEventListener('pointerdown', e => {
+    if (e.target.closest('.it-cfs')) return;
+    d = { x: e.clientX, start: IT.cf, moved: false }; box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!d) return;
+    const cs = parseFloat((box.querySelector('.it-cov') || {}).style?.width) || 120, dx = e.clientX - d.x;
+    if (Math.abs(dx) > 8) d.moved = true;
+    if (!d.moved) return;
+    const n = clamp(d.start - Math.round(dx / (cs * .32)), 0, Math.max(0, (IT.albums || []).length - 1));
+    if (n !== IT.cf) { IT.cf = n; itCF(); tick(); }
+  });
+  const up = e => {
+    if (!d) return; const was = d; d = null;
+    if (was.moved || e.type !== 'pointerup') return;
+    const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('it-cov'));
+    if (!el) return;
+    const i = +el.dataset.i, a = IT.albums[i];
+    if (i !== IT.cf) { IT.cf = i; itCF(); return; }
+    if (a) { if (IT.sel === a.first) itPlayRow(a.first); else { IT.sel = a.first; itMarkRows(); itScrollTo(a.first); } }
+  };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  const sl = $i('itCfs');
+  const slide = e => { const b = sl.getBoundingClientRect(), n = (IT.albums || []).length; const i = clamp(Math.round((e.clientX - b.left) / b.width * (n - 1)), 0, Math.max(0, n - 1)); if (i !== IT.cf) { IT.cf = i; itCF(); } };
+  sl.addEventListener('pointerdown', e => { e.stopPropagation(); sl.setPointerCapture(e.pointerId); slide(e); sl.onpointermove = slide; });
+  sl.addEventListener('pointerup', () => { sl.onpointermove = null; });
+})();
+addEventListener('resize', () => { itLayout(); if (itOn) itCF(); });
+
 /* ---------- finish, icon, battery ---------- */
 function applyFinish() {
   document.documentElement.dataset.finish = S.finish;
@@ -1722,7 +2214,7 @@ function battery() {
   au.volume = S.vol;
   try { db = await idbOpen(); tracks = (await store('readonly', st => st.getAll())) || []; } catch { db = null; tracks = []; }
   restoreSess();
-  const m = mk(M.main); stack = [m]; show(m, 0); setPI(); wake();
+  const m = mk(M.main); stack = [m]; show(m, 0); setPI(); wake(); itLayout();
   demoWorker();
   spBoot();
   if (SELF && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
